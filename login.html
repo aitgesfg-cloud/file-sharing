@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="تسجيل الدخول — موقع رفع الملفات">
+  <title>تسجيل الدخول — موقع رفع الملفات</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- === خلفية متحركة === -->
+  <div class="bg-animation">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+  </div>
+
+  <!-- === الإشعارات === -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- === Navbar === -->
+  <nav class="navbar scrolled" id="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">☁️</div>
+      <span class="logo-text">رفع الملفات</span>
+    </a>
+    <div class="navbar-actions">
+      <a href="index.html" class="btn btn-secondary" style="padding:10px 20px; font-size:0.88rem;">🏠 الرئيسية</a>
+      <button class="theme-toggle" id="theme-toggle" title="تغيير الوضع">🌙</button>
+    </div>
+  </nav>
+
+  <!-- === صفحة تسجيل الدخول/الإنشاء === -->
+  <main class="auth-page-wrapper">
+    <div class="auth-container">
+      
+      <!-- نموذج تسجيل الدخول -->
+      <div id="login-view">
+        <div class="auth-header">
+          <div class="auth-icon">🔐</div>
+          <h2>تسجيل الدخول</h2>
+          <p>مرحباً بعودتك! الرجاء إدخال بياناتك</p>
+        </div>
+        
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">البريد الإلكتروني</label>
+            <input type="email" id="login-email" placeholder="example@domain.com" required dir="ltr">
+          </div>
+          <div class="form-group">
+            <label for="login-password">كلمة المرور</label>
+            <input type="password" id="login-password" placeholder="••••••••" required dir="ltr">
+          </div>
+          
+          <button type="submit" class="btn btn-primary auth-btn" id="login-btn">
+            دخول 🚪
+          </button>
+        </form>
+        
+        <div class="auth-switch">
+          ليس لديك حساب؟ <a id="show-register">إنشاء حساب جديد</a>
+        </div>
+      </div>
+
+      <!-- نموذج إنشاء حساب -->
+      <div id="register-view" class="hidden-view">
+        <div class="auth-header">
+          <div class="auth-icon">✨</div>
+          <h2>إنشاء حساب</h2>
+          <p>انضم إلينا وابدأ برفع ومشاركة ملفاتك</p>
+        </div>
+        
+        <form id="register-form">
+          <div class="form-group">
+            <label for="register-name">الاسم الكريم</label>
+            <input type="text" id="register-name" placeholder="أحمد محمد" required>
+          </div>
+          <div class="form-group">
+            <label for="register-email">البريد الإلكتروني</label>
+            <input type="email" id="register-email" placeholder="example@domain.com" required dir="ltr">
+          </div>
+          <div class="form-group">
+            <label for="register-password">كلمة المرور</label>
+            <input type="password" id="register-password" minlength="6" placeholder="••••••••" required dir="ltr">
+          </div>
+          
+          <button type="submit" class="btn btn-accent auth-btn" id="register-btn">
+            إنشاء الحساب 🚀
+          </button>
+        </form>
+        
+        <div class="auth-switch">
+          لديك حساب بالفعل؟ <a id="show-login">تسجيل الدخول</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

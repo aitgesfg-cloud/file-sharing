@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <!-- === الوصف والعنوان === -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="موقع رفع ومشاركة الملفات — ارفع ملفاتك وشاركها بسهولة عبر رابط مباشر. سريع، آمن، ويعمل على جميع الأجهزة.">
+  <meta name="keywords" content="رفع ملفات, مشاركة ملفات, تحميل, upload, file sharing">
+  <title>رفع الملفات — ارفع وشارك ملفاتك بسرعة</title>
+
+  <!-- === الأنماط === -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- === Leaflet.js للخريطة === -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+  <!-- === خلفية متحركة — Animated Background Blobs === -->
+  <div class="bg-animation">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+  </div>
+
+  <!-- === حاوية الإشعارات — Toast Container === -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ============================================
+       شريط التنقل — Navbar
+       ============================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="logo">
+      <div class="logo-icon">☁️</div>
+      <span class="logo-text">رفع الملفات</span>
+    </div>
+    <div class="navbar-actions">
+      <!-- الروابط العادية -->
+      <div id="auth-nav-btns" style="display:none;">
+        <a href="login.html" class="btn btn-secondary" style="padding:10px 20px; font-size:0.88rem;">تسجيل الدخول</a>
+      </div>
+      
+      <!-- قائمة المستخدم المسجل -->
+      <div id="user-nav-menu" style="display:none;">
+        <a href="dashboard.html" class="btn btn-secondary" style="padding:10px 20px; font-size:0.88rem;">لوحة التحكم</a>
+        <div class="nav-profile" id="nav-profile-btn" onclick="logoutUser()">
+          <span id="nav-user-name">المستخدم</span>
+          <span style="font-size:12px; margin-right:4px;">(خروج)</span>
+        </div>
+      </div>
+      
+      <button class="theme-toggle" id="theme-toggle" title="تغيير الوضع">🌙</button>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       القسم الرئيسي — Hero Section
+       ============================================ -->
+  <section class="hero" id="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">
+        🚀 سريع • آمن • مجاني
+      </div>
+      <h1>ارفع ملفاتك وشاركها بسهولة</h1>
+      <p>
+        منصة حديثة لرفع الملفات ومشاركتها عبر روابط مباشرة.
+        ارفع أي ملف واحصل على رابط فوري لمشاركته مع أي شخص.
+      </p>
+      <div class="hero-buttons">
+        <a href="upload.html" class="btn btn-primary" id="hero-upload-btn">
+          📤 ارفع ملفك الآن
+        </a>
+        <button class="btn btn-secondary" onclick="document.getElementById('features-section').scrollIntoView({behavior:'smooth'})" id="hero-features-btn">
+          ✨ اكتشف المميزات
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       قسم المميزات — Features Section
+       ============================================ -->
+  <section class="features animate-on-scroll" id="features-section">
+    <div class="section-header">
+      <h2>لماذا تختارنا؟ ✨</h2>
+      <p>نقدم لك أفضل تجربة رفع ومشاركة ملفات</p>
+    </div>
+
+    <div class="features-grid">
+      <!-- سرعة عالية -->
+      <div class="feature-card shine-effect">
+        <div class="feature-icon speed">⚡</div>
+        <h3>سرعة فائقة</h3>
+        <p>رفع الملفات بسرعة عالية مع خوادم موزعة حول العالم لضمان أفضل أداء.</p>
+      </div>
+
+      <!-- أمان -->
+      <div class="feature-card shine-effect">
+        <div class="feature-icon secure">🔒</div>
+        <h3>آمان تام</h3>
+        <p>ملفاتك محمية بتشفير متقدم. خصوصيتك أولويتنا القصوى.</p>
+      </div>
+
+      <!-- مشاركة سهلة -->
+      <div class="feature-card shine-effect">
+        <div class="feature-icon share">🔗</div>
+        <h3>مشاركة سهلة</h3>
+        <p>احصل على رابط مباشر لمشاركة ملفاتك مع أي شخص بنقرة واحدة.</p>
+      </div>
+
+      <!-- جميع الأجهزة -->
+      <div class="feature-card shine-effect">
+        <div class="feature-icon device">📱</div>
+        <h3>جميع الأجهزة</h3>
+        <p>يعمل بسلاسة على الهاتف، التابلت، والكمبيوتر بدون أي تطبيقات.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       التذييل — Footer
+       ============================================ -->
+  <footer class="footer">
+    <p>
+      صنع بـ ❤️ — <strong>موقع رفع الملفات</strong> &copy; 2026
+    </p>
+  </footer>
+
+  <!-- === ملف الجافاسكريبت === -->
+  <script src="script.js"></script>
+</body>
+</html>

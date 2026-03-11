@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <!-- === الوصف والعنوان === -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ارفع ملفاتك وشاركها بسهولة — صفحة رفع الملفات">
+  <title>رفع ملف — موقع رفع الملفات</title>
+
+  <!-- === الأنماط === -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- === خلفية متحركة === -->
+  <div class="bg-animation">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+  </div>
+
+  <!-- === حاوية الإشعارات === -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ============================================
+       شريط التنقل — Navbar
+       ============================================ -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">☁️</div>
+      <span class="logo-text">رفع الملفات</span>
+    </a>
+    <div class="navbar-actions">
+      <!-- الروابط العادية -->
+      <div id="auth-nav-btns" style="display:none;">
+        <a href="login.html" class="btn btn-secondary" style="padding:10px 20px; font-size:0.88rem;">تسجيل الدخول</a>
+      </div>
+      
+      <!-- قائمة المستخدم المسجل -->
+      <div id="user-nav-menu" style="display:none;">
+        <a href="dashboard.html" class="btn btn-secondary" style="padding:10px 20px; font-size:0.88rem;">لوحة التحكم</a>
+        <div class="nav-profile" id="nav-profile-btn" onclick="logoutUser()">
+          <span id="nav-user-name">المستخدم</span>
+          <span style="font-size:12px; margin-right:4px;">(خروج)</span>
+        </div>
+      </div>
+      
+      <button class="theme-toggle" id="theme-toggle" title="تغيير الوضع">🌙</button>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       صفحة رفع الملف — Upload Page
+       ============================================ -->
+  <section class="upload-page-hero">
+    <div class="upload-page-header">
+      <span class="upload-page-badge">📤 رفع ومشاركة</span>
+      <h1>ارفع ملفك وشاركه</h1>
+      <p>اسحب الملف أو اختره من جهازك واحصل على رابط مباشر للمشاركة</p>
+    </div>
+  </section>
+
+  <section class="upload-section" id="upload-section" style="padding-top: 0;">
+    <!-- منطقة الرفع -->
+    <div class="upload-area" id="upload-area">
+      <span class="upload-icon">📂</span>
+      <h3>اسحب الملف هنا</h3>
+      <p>أو انقر لاختيار ملف من جهازك</p>
+      <button class="btn btn-primary" id="browse-btn">📁 اختيار ملف</button>
+      <input type="file" id="file-input">
+    </div>
+
+    <!-- معلومات الملف المختار -->
+    <div class="file-info" id="file-info">
+      <div class="file-icon">📄</div>
+      <div class="file-details">
+        <div class="file-name" id="file-name">—</div>
+        <div class="file-size" id="file-size">—</div>
+      </div>
+      <button class="remove-file" id="remove-file" title="إزالة الملف">✕</button>
+    </div>
+
+    <!-- زر الرفع -->
+    <div class="upload-btn-container" id="upload-btn-container">
+      <button class="btn btn-success" id="upload-btn">📤 رفع الملف</button>
+    </div>
+
+    <!-- شريط التقدم -->
+    <div class="progress-container" id="progress-container">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-text">
+        <span id="progress-status">جاري الرفع...</span>
+        <span id="progress-percent">0%</span>
+      </div>
+    </div>
+
+    <!-- نتيجة الرفع -->
+    <div class="upload-result" id="upload-result">
+      <div class="result-card">
+        <div class="result-success-icon">✓</div>
+        <h3>تم الرفع بنجاح! 🎉</h3>
+        <p>يمكنك مشاركة الرابط التالي لتحميل الملف</p>
+        <div class="link-box">
+          <input type="text" id="download-link" readonly>
+          <button class="copy-btn" onclick="copyLink()" id="copy-link-btn">📋 نسخ الرابط</button>
+        </div>
+        <button class="btn btn-accent" onclick="clearFileSelection(); showToast('جاهز لرفع ملف جديد', 'info')" id="new-upload-btn">
+          🔄 رفع ملف آخر
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       التذييل — Footer
+       ============================================ -->
+  <footer class="footer">
+    <p>
+      صنع بـ ❤️ — <strong>موقع رفع الملفات</strong> &copy; 2026
+    </p>
+  </footer>
+
+  <!-- === ملف الجافاسكريبت === -->
+  <script src="script.js"></script>
+</body>
+</html>

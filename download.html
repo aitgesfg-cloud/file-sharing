@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <!-- === الوصف والعنوان === -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="تحميل الملف — موقع رفع الملفات">
+  <title>تحميل ملف — موقع رفع الملفات</title>
+
+  <!-- === الأنماط === -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- === خلفية متحركة === -->
+  <div class="bg-animation">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+  </div>
+
+  <!-- === حاوية الإشعارات === -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ============================================
+       شريط التنقل — Navbar
+       ============================================ -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">☁️</div>
+      <span class="logo-text">رفع الملفات</span>
+    </a>
+    <div class="navbar-actions">
+      <!-- الروابط العادية -->
+      <div id="auth-nav-btns" style="display:none;">
+        <a href="login.html" class="btn btn-secondary" style="padding:10px 20px; font-size:0.88rem;">تسجيل الدخول</a>
+      </div>
+      
+      <!-- قائمة المستخدم المسجل -->
+      <div id="user-nav-menu" style="display:none;">
+        <a href="dashboard.html" class="btn btn-secondary" style="padding:10px 20px; font-size:0.88rem;">لوحة التحكم</a>
+        <div class="nav-profile" id="nav-profile-btn" onclick="logoutUser()">
+          <span id="nav-user-name">المستخدم</span>
+          <span style="font-size:12px; margin-right:4px;">(خروج)</span>
+        </div>
+      </div>
+      
+      <button class="theme-toggle" id="theme-toggle" title="تغيير الوضع">🌙</button>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       صفحة التحميل — Download Page
+       ============================================ -->
+  <section class="download-page-wrapper" id="download-page-wrapper">
+    <div class="download-section visible" id="download-section" style="display:block;">
+      <div class="download-card">
+        <div class="download-file-icon">📥</div>
+        <h2 id="dl-file-name">—</h2>
+        <div class="download-meta">
+          <span>📦 <span id="dl-file-size">—</span></span>
+          <span>📅 <span id="dl-file-date">—</span></span>
+        </div>
+        <div class="download-count" id="dl-download-count">0 مرة تحميل</div>
+        <button class="btn btn-primary" onclick="downloadFile()" id="dl-download-btn">
+          📥 تحميل الملف
+        </button>
+        <div style="margin-top: 16px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a href="index.html" class="btn btn-secondary" id="dl-home-btn">🏠 الرئيسية</a>
+          <a href="upload.html" class="btn btn-accent" id="dl-upload-btn">📤 رفع ملف جديد</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       التذييل — Footer
+       ============================================ -->
+  <footer class="footer">
+    <p>
+      صنع بـ ❤️ — <strong>موقع رفع الملفات</strong> &copy; 2026
+    </p>
+  </footer>
+
+  <!-- === ملف الجافاسكريبت === -->
+  <script src="script.js"></script>
+</body>
+</html>
